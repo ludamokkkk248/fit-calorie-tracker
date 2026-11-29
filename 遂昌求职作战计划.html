@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>遂昌求职作战计划 · 大专 / 光谱化验员 / 2个月电商助理</title>
+<style>
+  :root{
+    --ink:#1c2321; --sub:#5b6763; --line:#e2e7e4;
+    --bg:#f6f8f7; --card:#ffffff;
+    --green:#146b52; --green-soft:#e6f2ed;
+    --amber:#a4620a; --amber-soft:#fbf0e0;
+    --red:#a3322a; --red-soft:#fbebe9;
+    --blue:#1f5f8b; --blue-soft:#e8f1f7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:var(--ink); background:var(--bg); line-height:1.7;
+    font-size:15px; -webkit-font-smoothing:antialiased;
+    padding:0 0 60px;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+  header{
+    background:linear-gradient(135deg,#0f4a3a 0%,#146b52 60%,#1a7d60 100%);
+    color:#fff;padding:34px 0 30px;margin-bottom:22px;
+  }
+  header .wrap{padding:0 20px}
+  .kicker{font-size:12px;letter-spacing:2px;opacity:.75;text-transform:uppercase;margin-bottom:8px}
+  h1{font-size:24px;line-height:1.35;font-weight:800;letter-spacing:.3px}
+  header p{margin-top:10px;font-size:13.5px;opacity:.85}
+  h2{
+    font-size:17px;font-weight:800;margin:30px 0 12px;
+    display:flex;align-items:center;gap:8px;
+  }
+  h2 .n{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:24px;height:24px;border-radius:7px;background:var(--green);color:#fff;
+    font-size:13px;font-weight:700;flex:none;
+  }
+  .lead{
+    background:var(--green-soft);border-left:4px solid var(--green);
+    padding:14px 16px;border-radius:0 10px 10px 0;font-size:14.5px;
+    margin-bottom:6px;color:#123f31;
+  }
+  .lead b{color:var(--green)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+  .cards3{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:640px){.cards3{grid-template-columns:1fr 1fr 1fr}}
+  .pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;margin-bottom:8px;letter-spacing:.5px}
+  .p-main{background:var(--green);color:#fff}
+  .p-alt{background:var(--blue-soft);color:var(--blue)}
+  .p-safe{background:var(--amber-soft);color:var(--amber)}
+  .jobcard h3{font-size:15px;margin-bottom:4px}
+  .jobcard .m{font-size:13px;color:var(--sub);margin-bottom:8px}
+  .jobcard ul{list-style:none;font-size:13.5px}
+  .jobcard li{padding-left:14px;position:relative;margin-bottom:4px}
+  .jobcard li::before{content:"—";position:absolute;left:0;color:var(--sub)}
+
+  table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;border-radius:12px;overflow:hidden}
+  th,td{padding:10px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#eef3f1;font-weight:700;font-size:12.5px;color:#33433d}
+  tr:last-child td{border-bottom:none}
+  .tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:5px}
+  .t-good{background:var(--green-soft);color:var(--green)}
+  .t-mid{background:var(--amber-soft);color:var(--amber)}
+  .t-try{background:var(--blue-soft);color:var(--blue)}
+
+  .days{counter-reset:d;list-style:none}
+  .days li{
+    position:relative;padding:10px 0 10px 44px;border-bottom:1px dashed var(--line);
+  }
+  .days li:last-child{border-bottom:none}
+  .days li::before{
+    counter-increment:d;content:counter(d);
+    position:absolute;left:0;top:9px;width:28px;height:28px;border-radius:50%;
+    background:var(--green-soft);color:var(--green);font-weight:800;font-size:13px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .days b{display:block;font-size:14px;margin-bottom:2px}
+  .days span{font-size:13.5px;color:var(--sub)}
+
+  .script{background:#fbfcfa;border:1px dashed #c9d6cf;border-radius:10px;padding:13px 15px;font-size:14px;margin-top:8px}
+  .script .q{font-weight:700;color:var(--green);margin-bottom:6px;font-size:13.5px}
+  .script .a{color:#2c3733}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .chip{background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:13px}
+  .chip b{color:var(--green)}
+
+  .warn{background:var(--red-soft);border-left:4px solid var(--red);padding:12px 15px;border-radius:0 10px 10px 0;font-size:13.5px;color:#6d211c}
+  .note{font-size:12.5px;color:var(--sub);margin-top:8px}
+  .salary{display:flex;flex-wrap:wrap;gap:10px}
+  .sal{flex:1;min-width:150px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .sal .k{font-size:12px;color:var(--sub)}
+  .sal .v{font-size:19px;font-weight:800;color:var(--green)}
+  .sal .d{font-size:12px;color:var(--sub);margin-top:2px}
+  footer{margin-top:36px;font-size:12px;color:var(--sub);text-align:center;line-height:1.9}
+  .copy{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.65;background:#0f1a16;color:#d7e6df;border-radius:10px;padding:14px 15px;white-space:pre-wrap;overflow-x:auto}
+  @media print{
+    body{background:#fff}
+    header{background:#146b52 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .card,.jobcard,.sal{break-inside:avoid}
+    h2{break-after:avoid}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kicker">SUICHANG JOB PLAN · 2026</div>
+    <h1>遂昌求职作战计划</h1>
+    <p>大专 · 光谱化验员 1 年 · 电商运营助理 2 个月 · 只在遂昌 · 需要立刻有收入</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="lead">
+    <b>一句话结论：</b>你不是没牌，是在用最弱的牌（2个月电商助理）打本地就业网。<b>你真正的王牌是“光谱化验员 + 大专”</b>——这是遂昌工业企业（电子材料、新材料、金属冶炼、食品）实打实要的岗位，薪资 5–7K，且不用上流水线。先把这张牌打出去保收入，电商留作中期方向。
+  </div>
+
+  <h2><span class="n">1</span>你手里的三张牌，按这个顺序打</h2>
+  <div class="cards3">
+    <div class="card jobcard">
+      <span class="pill p-main">主攻 · 立刻投</span>
+      <h3>工业化验 / 质检 / 实验室分析</h3>
+      <div class="m">对口你的光谱化验经验</div>
+      <ul>
+        <li>原料、中控、成品质量检测</li>
+        <li>光谱/色谱仪器操作与维护</li>
+        <li>大专即可，5–7K，常白班为主</li>
+        <li>本地岗位真实存在（见下）</li>
+      </ul>
+    </div>
+    <div class="card jobcard">
+      <span class="pill p-alt">备选 · 并行投</span>
+      <h3>电商运营助理 / 线上运营</h3>
+      <div class="m">你只做过 2 个月，履历偏弱</div>
+      <ul>
+        <li>遂昌有农产品/食品电商团队</li>
+        <li>数量少、竞争大，别当主路</li>
+        <li>可作为“我懂线上”的加分项</li>
+        <li>不要为了它放弃化验线</li>
+      </ul>
+    </div>
+    <div class="card jobcard">
+      <span class="pill p-safe">保底 · 锁收入</span>
+      <h3>大厂技工 / 普工（元立等）</h3>
+      <div class="m">“必须马上有收入”的底线</div>
+      <ul>
+        <li>元立金属 技工/行车工 4–8K</li>
+        <li>先签一份保底，不裸奔</li>
+        <li>上班后继续找化验岗</li>
+        <li>保底≠终点，只是止血</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2><span class="n">2</span>现在就能投的真实岗位（去核实在招状态）</h2>
+  <table>
+    <tr><th>企业 / 岗位</th><th>关键信息</th><th>匹配</th></tr>
+    <tr>
+      <td><b>浙江弘利电子材料</b><br>实验室技术员（分析员）</td>
+      <td>大专及以上 · 招 6 人 · 原料/中控/成品质量分析、QC 实验室仪器维护</td>
+      <td><span class="tag t-good">高度匹配</span></td>
+    </tr>
+    <tr>
+      <td><b>浙江中科立仁新材料</b><br>化验员 / 品管员</td>
+      <td>遂昌龙板山工业园 · 5–6K · 原材及产品质量检验<br><span class="note">写的是本科，大专+1年化验经验可以投递试一试</span></td>
+      <td><span class="tag t-try">可冲</span></td>
+    </tr>
+    <tr>
+      <td><b>浙江元立金属制品集团</b><br>技工 / 质检相关</td>
+      <td>遂昌 · 技工/行车工 4–8K · 大厂稳定<br>关注是否释放化验/质检岗</td>
+      <td><span class="tag t-mid">保底+机会</span></td>
+    </tr>
+    <tr>
+      <td><b>遂昌剑光食品</b><br>线上运营助理</td>
+      <td>BOSS直聘在招 · 线上平台运营、活动、数据报表</td>
+      <td><span class="tag t-try">电商备选</span></td>
+    </tr>
+    <tr>
+      <td><b>遂昌菌苏生态农业</b><br>电商运营</td>
+      <td>大专 · 1–3 年 · 抖店整体运营</td>
+      <td><span class="tag t-try">电商备选</span></td>
+    </tr>
+  </table>
+  <p class="note">以上来自公开检索（2026），岗位随时变动，投递前务必点进原页面确认在招、薪资和学历要求。</p>
+
+  <h2><span class="n">3</span>7 天行动表（照着做）</h2>
+  <div class="card">
+    <ol class="days">
+      <li><b>Day 1–2 · 简历改两版</b><span>化验版（主投）重点写光谱/仪器/检测量；电商版（备投）保留。见第 5 节模板。</span></li>
+      <li><b>Day 3 · 渠道全铺开</b><span>别只刷“遂昌就业网”。见第 7 节渠道清单，一次性把 6 个渠道都注册好。</span></li>
+      <li><b>Day 4–5 · 定向投 15–20 家</b><span>弘利、中科立仁、元立、园区其他新材料/化工/食品/检测机构。投完直接打企业电话或去园区门卫问人事。</span></li>
+      <li><b>Day 6 · 发动内推</b><span>问前化验室同事、老师、亲戚朋友。化验/质检岗点对点，内推命中率远高于海投。</span></li>
+      <li><b>Day 7 · 锁定保底</b><span>如果化验岗还没回音，先约元立等大厂面试，把收入兜住，同时继续找化验岗。</span></li>
+    </ol>
+  </div>
+
+  <h2><span class="n">4</span>现实薪资预期（别被“高薪”误导）</h2>
+  <div class="salary">
+    <div class="sal"><div class="k">遂昌化验类岗位</div><div class="v">3–8K</div><div class="d">1–3 年经验约 5–7K</div></div>
+    <div class="sal"><div class="k">新材料/电子材料化验员</div><div class="v">5–6K</div><div class="d">五险、常白班偏多</div></div>
+    <div class="sal"><div class="k">大厂技工（保底）</div><div class="v">4–8K</div><div class="d">可能倒班，强度高</div></div>
+  </div>
+  <p class="note">县城薪资天花板有限，先把“对口 + 稳定 + 能积累”拿到，比纠结多 500 块重要。</p>
+
+  <h2><span class="n">5</span>简历怎么写（可直接改用）</h2>
+  <div class="card">
+    <p style="font-size:14px;margin-bottom:10px"><b>化验员版（主投）</b>——把“做过”写成“做成了什么”：</p>
+    <div class="copy">光谱化验员 / 质检分析  |  XX 公司  |  2024.xx–2025.xx
+
+· 负责原材料、半成品、成品的取样与前处理，日均完成 XX 个样品的检测分析；
+· 熟练操作 [直读光谱仪/原子吸收/分光光度计等——只写你真的用过的仪器]，
+  独立完成标样校准、仪器日常维护与异常排查；
+· 按标准方法出具检测报告，数据记录规范，复检/抽检合格率稳定在 XX%；
+· 发现并上报 XX 批次异常数据，协助生产端及时纠偏，避免不良品流出。</div>
+    <p class="note">原则：只写真实操作过的仪器和方法，量化数字（日检测量、合格率、异常拦截）能查证再写。</p>
+
+    <p style="font-size:14px;margin:16px 0 10px"><b>2 个月电商助理怎么处理？</b></p>
+    <div class="copy">电商运营助理  |  XX 公司  |  2025.xx–2025.xx
+
+· 协助店铺日常运营：商品上下架、页面维护、活动执行与基础数据报表；
+· 整理销售/流量数据，输出周报，协助优化主推款展示。</div>
+    <p class="note">建议：保留但压缩成 2 行，不展开、不美化。空白期比“短而假”更容易解释。</p>
+  </div>
+
+  <h2><span class="n">6</span>两个必背话术（面试官一定会问）</h2>
+  <div class="card">
+    <div class="script">
+      <div class="q">Q：电商助理为什么只做了 2 个月？</div>
+      <div class="a">“那是个小电商团队，实际做的更多是客服和杂活，和运营岗差得比较远，学不到核心东西。我评估后觉得继续耗着对双方都不好，就及时止损了。这件事反而让我更清楚：我适合有技术含量、能积累的岗位，所以这次想回到化验/质检方向深耕。”</div>
+    </div>
+    <div class="script">
+      <div class="q">Q：为什么不做化验了，又跑去做电商？现在又想回来？</div>
+      <div class="a">“当时想看看线上运营这条路，试了之后发现县城电商岗少、成长路径也不清晰。回头看，我一年多化验经验是实打实的优势，我更愿意在检测分析这条线上做深，所以现在明确回到化验/质检岗。”</div>
+    </div>
+    <p class="note">要点：不抱怨前东家、不贬低自己，把“短”讲成“想清楚了”。</p>
+  </div>
+
+  <h2><span class="n">7</span>别再只刷“遂昌就业网”——渠道清单</h2>
+  <div class="chips">
+    <div class="chip"><b>遂昌县政府网</b> › 就业招聘专栏（工业企业主阵地）</div>
+    <div class="chip"><b>丽水人才网</b> / 丽水网招聘（lsnews）</div>
+    <div class="chip"><b>BOSS直聘</b> 搜“遂昌”</div>
+    <div class="chip"><b>智联招聘 / 猎聘</b> 筛丽水·遂昌</div>
+    <div class="chip"><b>58同城</b> 遂昌板块</div>
+    <div class="chip"><b>遂昌掌圈人才网</b>（本地小企业多）</div>
+    <div class="chip"><b>遂昌县人力社保局</b>公众号 / 线下招聘会</div>
+    <div class="chip"><b>园区直招</b>：龙板山工业园、经济开发区 门卫问人事</div>
+  </div>
+  <p class="note">政府“就业招聘”专栏会直接发布企业岗位公告（化验、实验室、技术员都在里面），这是最容易被忽略、却最对口的一条。</p>
+
+  <h2><span class="n">8</span>如果中期还想做电商</h2>
+  <div class="card">
+    <p style="font-size:14px">遂昌的优势农产品是茶叶、竹笋、番薯干、菌菇。真想走电商，方向是<b>“农产品电商运营”</b>：先在有化验岗、收入稳定的前提下，业余做店铺/内容，攒作品和 GMV 数据，再跳到本地食品/农业企业的电商岗。<span style="color:var(--sub)">先活下来，再谈理想，顺序别反。</span></p>
+  </div>
+
+  <div class="warn">
+    <b>三条要避开的坑：</b>①别再只刷本地就业网就下“没好工作”的结论；②别为了“听起来体面”去接一个不交社保、画大饼的小电商团队；③别裸辞，先把下一份（哪怕是保底岗）签下来再动。
+  </div>
+
+  <footer>
+    遂昌求职作战计划 · 基于 2026 年公开招聘信息整理<br>
+    岗位信息会变动，投递前请以企业原页面为准
+  </footer>
+</div>
+</body>
+</html>
