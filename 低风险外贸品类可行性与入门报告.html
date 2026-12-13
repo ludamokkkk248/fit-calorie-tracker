@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>低风险外贸品类可行性与入门报告</title>
+<style>
+:root{--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--navy:#0b2545;--blue:#1d4ed8;--teal:#0f766e;--amber:#b45309;--red:#b91c1c;--bg:#f3f4f6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;line-height:1.78;font-size:15px}
+.page{max-width:1080px;margin:0 auto;background:#fff;box-shadow:0 0 40px rgba(15,23,42,.08)}
+.cover{background:linear-gradient(135deg,#0b2545 0%,#123a63 55%,#0f766e 100%);color:#fff;padding:72px 64px 56px}
+.cover .kicker{font-size:12px;letter-spacing:.22em;color:#93c5fd;font-weight:600}
+.cover h1{font-size:37px;line-height:1.3;margin:16px 0 10px;font-weight:800;letter-spacing:-.5px}
+.cover h2{font-size:17px;font-weight:400;color:#dbeafe;margin:0 0 34px;line-height:1.7}
+.cover .meta{display:flex;gap:38px;flex-wrap:wrap;font-size:12.5px;color:#bfdbfe;border-top:1px solid rgba(255,255,255,.18);padding-top:20px}
+.cover .meta b{display:block;color:#fff;font-size:13px;font-weight:600;margin-bottom:2px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.kpi{background:#fff;padding:20px 22px}
+.kpi .v{font-size:26px;font-weight:800;color:var(--navy);letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.kpi .v small{font-size:12px;font-weight:600;color:var(--muted);margin-left:3px}
+.kpi .l{font-size:12.5px;color:var(--muted);margin-top:2px}
+.content{padding:8px 64px 64px}
+section{padding:34px 0 8px;border-top:1px solid var(--line)}
+section:first-of-type{border-top:none}
+h3.sec{font-size:22px;margin:0 0 6px;font-weight:800;letter-spacing:-.3px;display:flex;align-items:center;gap:12px}
+h3.sec .no{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;background:var(--navy);color:#fff;border-radius:8px;font-size:14px;flex:none}
+.lede{color:#374151;font-size:14.5px;margin:0 0 18px;padding-left:42px}
+h4{font-size:16px;margin:26px 0 8px;font-weight:700;color:#0f172a}
+p{margin:10px 0}
+.small{font-size:12.5px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:14px 0 8px;font-size:13px;font-variant-numeric:tabular-nums}
+th{background:#f8fafc;border-bottom:1.5px solid #cbd5e1;padding:9px 8px;text-align:left;font-weight:700;color:#334155;font-size:12px;white-space:nowrap}
+td{padding:8px;border-bottom:1px solid #eef2f7;vertical-align:middle}
+tr:hover td{background:#fbfcfe}
+td.num,th.num{text-align:right;white-space:nowrap}
+td.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:#64748b;white-space:nowrap}
+td.name{min-width:170px}
+td.strong{font-weight:700;color:#0f172a}
+.pos{color:#047857;font-weight:600}.neg{color:#b91c1c;font-weight:600}.flat{color:#6b7280}
+.muted{color:#9ca3af}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:600;white-space:nowrap}
+.tag.good{background:#ecfdf5;color:#047857}.tag.warn{background:#fffbeb;color:#b45309}.tag.flat{background:#f3f4f6;color:#6b7280}
+.callout{border-left:3px solid var(--blue);background:#f5f8ff;padding:14px 18px;margin:16px 0;font-size:13.5px;border-radius:0 6px 6px 0}
+.callout.warn{border-color:var(--amber);background:#fffbf2}
+.callout.key{border-color:var(--teal);background:#f0fdfa}
+.callout b{color:#0f172a}
+.chart{width:100%;height:auto;display:block;margin:10px 0 4px}
+.legend{font-size:12px;color:var(--muted);margin:2px 0 12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:#fff}
+.card h5{margin:0 0 6px;font-size:14px;font-weight:700}
+.card .stat{font-size:12px;color:var(--muted)}
+ul,ol{margin:8px 0 8px 20px;padding:0}
+li{margin:5px 0}
+.footer{padding:28px 64px 48px;background:#f8fafc;border-top:1px solid var(--line);font-size:12px;color:#64748b}
+.footer h6{margin:0 0 8px;font-size:12px;color:#334155;letter-spacing:.08em}
+.footer ol{margin-left:18px}
+.footer a{color:#1d4ed8;text-decoration:none;word-break:break-all}
+.two-col{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start}
+.badge{display:inline-block;background:#eef2ff;color:#3730a3;font-size:11px;font-weight:700;padding:2px 8px;border-radius:5px;margin-right:6px}
+.scoretable td,.scoretable th{font-size:12.5px}
+.bar{height:7px;background:#e5e7eb;border-radius:99px;overflow:hidden;min-width:70px}
+.bar>i{display:block;height:100%;background:var(--teal)}
+@media (max-width:860px){.content,.cover{padding-left:24px;padding-right:24px}.kpis{grid-template-columns:repeat(2,1fr)}.grid2,.two-col{grid-template-columns:1fr}}
+@media print{body{background:#fff}.page{box-shadow:none;max-width:none}.cover{-webkit-print-color-adjust:exact;print-color-adjust:exact}section{page-break-inside:avoid}}
+
+tr.total td{background:#f8fafc}
+.lvl{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:700;white-space:nowrap}
+.lvl.low{background:#ecfdf5;color:#047857}
+.lvl.low2{background:#f0fdfa;color:#0f766e}
+.lvl.mid{background:#fffbeb;color:#b45309}
+.lvl.high{background:#fef2f2;color:#b91c1c}
+td.c{font-size:11px;padding:6px 4px}
+.r1{background:#ecfdf5;color:#047857}
+.r2{background:#f0fdfa;color:#0f766e}
+.r3{background:#fffbeb;color:#b45309}
+.r4{background:#fff1f2;color:#be123c}
+.r5{background:#fecdd3;color:#9f1239;font-weight:700}
+.prod{border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0;background:#fff}
+.prod-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid #eef2f7;padding-bottom:8px;margin-bottom:10px}
+.prod-head h4{margin:0;font-size:16px;flex:1}
+.prod-head .hs{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#64748b;background:#f1f5f9;padding:2px 6px;border-radius:4px}
+.prod-head .score{font-size:12px;color:#475569;font-weight:600}
+.prod-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;font-size:13px;color:#374151}
+.prod-grid b{color:#0f172a}
+.pit{margin-top:10px;font-size:12.5px;color:#9a3412;background:#fff7ed;border-radius:6px;padding:8px 12px}
+@media (max-width:860px){.prod-grid{grid-template-columns:1fr}}
+</style></head><body><div class="page">
+
+<div class="cover" style="background:linear-gradient(135deg,#0b2545 0%,#134e4a 60%,#0f766e 100%)">
+  <div class="kicker">FEASIBILITY · 低风险入门</div>
+  <h1>低风险外贸品类<br>可行性与入门报告</h1>
+  <h2>9个同时满足“金额涨、数量涨、单价不跌”的品类<br>按运输、认证、售后、资金、竞争、收款、破损、政策八维做风险评级</h2>
+  <div class="meta">
+    <div><b>目标市场</b>俄罗斯 + 中东八国</div>
+    <div><b>数据区间</b>2023—2025 完整年度</div>
+    <div><b>筛选结果</b>2,455 → 879 → 9 个品类</div>
+    <div><b>编制日期</b>2026年12月</div>
+  </div>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><div class="v">9<small>个</small></div><div class="l">通过“量价健康 + 低风险”双筛的品类</div></div>
+  <div class="kpi"><div class="v">1.75<small>/5</small></div><div class="l">最低综合风险分（自粘塑料制品）</div></div>
+  <div class="kpi"><div class="v">33.6<small>%</small></div><div class="l">多国验证品类中的最高增速（止回阀）</div></div>
+  <div class="kpi"><div class="v">10<small>—25万</small></div><div class="l">A档品类的建议首批资金（元）</div></div>
+</div>
+
+<div class="content">
+
+<section>
+<h3 class="sec"><span class="no">1</span>结论：先做哪三个</h3>
+<p class="lede">如果只看一页：先做自粘膜，再做保温杯，第三单上止回阀。前两个负责“跑通流程”，第三个负责“做厚利润”。</p>
+<div class="callout key">
+<b>推荐顺序</b><br>
+① <b>自粘塑料制品（391990）</b>：风险分 1.75，最低；轻货、普货、可拼柜，沙特/土耳其/卡塔尔三国同时通过。<br>
+② <b>保温杯（961700）</b>：风险分 2.25；沙特市场大、增长稳，适合做第二个柜。<br>
+③ <b>止回阀（848130）</b>：风险分 2.50，但在多国验证的品类中增速最高（+33.6%）、三个市场单价全部上涨（+7.1%~+25.7%），适合做复购与利润。<br>
+<b>暂缓：</b>玻璃杯（易碎）、钢门窗（重货）、电动工具（只通过土耳其一国）、LED（只通过俄罗斯一国且中东在打价格战）。
+</div>
+<p>这份清单不是在“找最火的品类”，而是在“找最不容易翻车的品类”。所有入选品类都同时满足两组条件：</p>
+<ul>
+<li><b>你的原始条件：</b>2023 &lt; 2024 &lt; 2025（金额逐年涨）、数量增长、单价不跌；</li>
+<li><b>低风险条件：</b>普货运输（非危险品）、非项目制、非强售后、非医疗/无线类强认证。</li>
+</ul>
+</section>
+
+<section>
+<h3 class="sec"><span class="no">2</span>筛选与评级方法</h3>
+<p class="lede">先把“假增长”剔掉，再把“难操作”的剔掉。两步都过，才进入这9个。</p>
+
+<h4>2.1 筛选漏斗</h4>
+<table>
+<tr><th>步骤</th><th class="num">剩余</th><th>说明</th></tr>
+<tr><td>9国 × HS6 全样本</td><td class="num">34,033</td><td>2023—2025年，中国海关出口</td></tr>
+<tr><td>三年数据完整且2025年≥500万美元</td><td class="num">6,697</td><td>剔除断档与小金额噪声</td></tr>
+<tr><td>金额严格逐年增长</td><td class="num">2,455</td><td>第一道门槛</td></tr>
+<tr><td>再通过“数量不降 + 单价不跌”</td><td class="num">879</td><td>剔除56.8%的“量增价跌”</td></tr>
+<tr><td>再通过四道低风险过滤</td><td class="num"><b>9</b></td><td>普货、非项目、非强售后、认证常规</td></tr>
+</table>
+
+<h4>2.2 八维风险评级</h4>
+<p>每个维度1—5分，<b>分数越高风险越大</b>；综合分为八项算术平均。分级：≤1.9 低、≤2.4 较低、≤2.9 中、≤3.4 较高、&gt;3.4 高。</p>
+<table>
+<tr><th style="width:14%">维度</th><th>看什么</th><th style="width:30%">高分意味着</th></tr>
+<tr><td>运输</td><td>是否危险品、是否重货/抛货、是否易碎</td><td>危品、超重、破损率高</td></tr>
+<tr><td>认证</td><td>是否强制注册、是否需工厂审核、证书数量</td><td>医疗/无线/危险品认证</td></tr>
+<tr><td>售后</td><td>是否需要安装、调试、备件</td><td>项目设备、机械整机</td></tr>
+<tr><td>资金</td><td>单柜货值、库存深度、账期</td><td>高货值、长账期、备库存</td></tr>
+<tr><td>竞争</td><td>供应商数量、单价趋势、品牌集中度</td><td>同质化、价格战</td></tr>
+<tr><td>收款</td><td>结算通道、汇率、信用风险</td><td>本币贬值、制裁、赊销</td></tr>
+<tr><td>破损</td><td>运输破损率、退货率</td><td>玻璃、陶瓷、灯具</td></tr>
+<tr><td>政策</td><td>关税、本地化、单一市场依赖</td><td>反倾销、认证突变、只靠一国</td></tr>
+</table>
+</section>
+
+<section>
+<h3 class="sec"><span class="no">3</span>九个品类的具体数据</h3>
+<p class="lede">下表的金额只统计“通过三条件”的市场，避免用未通过市场的规模把品类撑大。</p>
+<table>
+<tr><th>HS6</th><th>品类</th><th class="num">2023</th><th class="num">2024</th><th class="num">2025</th><th class="num">三年CAGR</th><th class="num">单价变化</th><th class="num">数量变化</th><th>通过市场</th><th class="num">风险分</th><th>等级</th></tr>
+<tr><td class="code">391990</td><td class="name">自粘塑料板片膜</td>
+<td class="num">114.3</td><td class="num">139.2</td>
+<td class="num strong">175.4</td><td class="num pos">+23.9%</td>
+<td class="num">+8.9% ~ +34.4%</td>
+<td class="num">+1% ~ +100%</td>
+<td class="small">沙特、土耳其、卡塔尔（3国）</td>
+<td class="num strong">1.75</td><td><span class="lvl low">低</span></td></tr><tr><td class="code">961700</td><td class="name">保温杯及真空容器</td>
+<td class="num">127.5</td><td class="num">138.4</td>
+<td class="num strong">176.1</td><td class="num pos">+17.6%</td>
+<td class="num">+1.2% ~ +7.3%</td>
+<td class="num">+32% ~ +62%</td>
+<td class="small">沙特、科威特（2国）</td>
+<td class="num strong">2.25</td><td><span class="lvl low2">较低</span></td></tr><tr><td class="code">392010</td><td class="name">塑料膜/板（非泡沫）</td>
+<td class="num">51.7</td><td class="num">63.1</td>
+<td class="num strong">68.7</td><td class="num pos">+15.2%</td>
+<td class="num">+0.2% ~ +2.0%</td>
+<td class="num">+25% ~ +46%</td>
+<td class="small">沙特、阿联酋（2国）</td>
+<td class="num strong">2.25</td><td><span class="lvl low2">较低</span></td></tr><tr><td class="code">853690</td><td class="name">接线端子/电气连接件</td>
+<td class="num">52.0</td><td class="num">62.4</td>
+<td class="num strong">74.4</td><td class="num pos">+19.6%</td>
+<td class="num">+3.9% ~ +10.0%</td>
+<td class="num">+20% ~ +42%</td>
+<td class="small">阿联酋、埃及（2国）</td>
+<td class="num strong">2.12</td><td><span class="lvl low2">较低</span></td></tr><tr><td class="code">701337</td><td class="name">玻璃杯（非高脚）</td>
+<td class="num">62.3</td><td class="num">85.1</td>
+<td class="num strong">94.8</td><td class="num pos">+23.4%</td>
+<td class="num">+1.2% ~ +32.4%</td>
+<td class="num">+5% ~ +107%</td>
+<td class="small">阿联酋、埃及、伊拉克（3国）</td>
+<td class="num strong">2.50</td><td><span class="lvl mid">中</span></td></tr><tr><td class="code">848130</td><td class="name">止回阀</td>
+<td class="num">46.9</td><td class="num">58.0</td>
+<td class="num strong">83.8</td><td class="num pos">+33.6%</td>
+<td class="num">+7.1% ~ +25.7%</td>
+<td class="num">+46% ~ +88%</td>
+<td class="small">俄罗斯、沙特、阿联酋（3国）</td>
+<td class="num strong">2.50</td><td><span class="lvl mid">中</span></td></tr><tr><td class="code">730830</td><td class="name">钢制门窗框</td>
+<td class="num">49.8</td><td class="num">59.2</td>
+<td class="num strong">67.0</td><td class="num pos">+16.0%</td>
+<td class="num">+1.8% ~ +4.0%</td>
+<td class="num">+22% ~ +45%</td>
+<td class="small">俄罗斯、沙特（2国）</td>
+<td class="num strong">2.88</td><td><span class="lvl mid">中</span></td></tr><tr><td class="code">846729</td><td class="name">电动工具（插电款）</td>
+<td class="num">58.1</td><td class="num">80.3</td>
+<td class="num strong">110.2</td><td class="num pos">+37.7%</td>
+<td class="num">+4.7% ~ +4.7%</td>
+<td class="num">+81% ~ +81%</td>
+<td class="small">土耳其（1国）</td>
+<td class="num strong">3.00</td><td><span class="lvl high">较高</span></td></tr><tr><td class="code">940542</td><td class="name">LED灯具</td>
+<td class="num">235.3</td><td class="num">252.1</td>
+<td class="num strong">307.5</td><td class="num pos">+14.3%</td>
+<td class="num">+15.7% ~ +15.7%</td>
+<td class="num">+13% ~ +13%</td>
+<td class="small">俄罗斯（1国）</td>
+<td class="num strong">3.25</td><td><span class="lvl high">较高</span></td></tr>
+</table>
+<p class="small">单位：百万美元。单价/数量变化为各通过市场2025年相对2023年的区间，不是合计值。</p>
+
+<svg viewBox="0 0 980 400" class="chart" role="img" aria-label="风险收益矩阵">
+<style>.chart .ax{font-size:11px;fill:#6b7280} .chart .axl{font-size:11.5px;fill:#4b5563} .chart .pl{font-size:10.5px;fill:#1f2937} .chart .ql{font-size:10px;fill:#94a3b8}</style>
+<rect x="62" y="26" width="892" height="322" fill="#fbfcfe" stroke="#eef2f7"/><line x1="340.8" y1="26" x2="340.8" y2="348" stroke="#e2e8f0" stroke-dasharray="4 4"/><line x1="62" y1="210.0" x2="954" y2="210.0" stroke="#e2e8f0" stroke-dasharray="4 4"/><text x="72" y="44" class="ql">低增长 · 高风险</text><text x="944" y="44" class="ql" text-anchor="end">高增长 · 高风险</text><text x="72" y="338" class="ql">低增长 · 低风险</text><text x="944" y="338" class="ql" text-anchor="end">高增长 · 低风险</text><circle cx="449.2" cy="309.7" r="7.2" fill="#0f766e" opacity=".22"/><circle cx="449.2" cy="309.7" r="4" fill="#0f766e"/><text x="449.2" y="295.7" text-anchor="middle" class="pl">自粘膜</text><circle cx="272.5" cy="233.0" r="7.2" fill="#b45309" opacity=".22"/><circle cx="272.5" cy="233.0" r="4" fill="#b45309"/><text x="272.5" y="219.0" text-anchor="middle" class="pl">保温杯</text><circle cx="207.4" cy="233.0" r="6.4" fill="#b45309" opacity=".22"/><circle cx="207.4" cy="233.0" r="4" fill="#b45309"/><text x="201.4" y="249.0" text-anchor="middle" class="pl">塑料膜</text><circle cx="330.1" cy="252.2" r="6.4" fill="#0f766e" opacity=".22"/><circle cx="330.1" cy="252.2" r="4" fill="#0f766e"/><text x="330.1" y="268.2" text-anchor="middle" class="pl">接线端子</text><circle cx="435.5" cy="194.7" r="6.6" fill="#b45309" opacity=".22"/><circle cx="435.5" cy="194.7" r="4" fill="#b45309"/><text x="427.5" y="212.7" text-anchor="middle" class="pl">玻璃杯</text><circle cx="719.8" cy="194.7" r="6.5" fill="#b45309" opacity=".22"/><circle cx="719.8" cy="194.7" r="4" fill="#b45309"/><text x="727.8" y="182.7" text-anchor="middle" class="pl">止回阀</text><circle cx="229.0" cy="137.2" r="6.4" fill="#b45309" opacity=".22"/><circle cx="229.0" cy="137.2" r="4" fill="#b45309"/><text x="219.0" y="125.2" text-anchor="middle" class="pl">钢门窗</text><circle cx="834.2" cy="118.0" r="6.7" fill="#9ca3af" opacity=".22"/><circle cx="834.2" cy="118.0" r="4" fill="#9ca3af"/><text x="840.2" y="134.0" text-anchor="middle" class="pl">电动工具</text><circle cx="182.2" cy="79.7" r="7.9" fill="#9ca3af" opacity=".22"/><circle cx="182.2" cy="79.7" r="4" fill="#9ca3af"/><text x="182.2" y="65.7" text-anchor="middle" class="pl">LED灯具</text><text x="62.0" y="372" text-anchor="middle" class="ax">10%</text><text x="340.8" y="372" text-anchor="middle" class="ax">20%</text><text x="619.5" y="372" text-anchor="middle" class="ax">30%</text><text x="898.2" y="372" text-anchor="middle" class="ax">40%</text><text x="54" y="352.0" text-anchor="end" class="ax">1.5</text><text x="54" y="275.3" text-anchor="end" class="ax">2.0</text><text x="54" y="198.7" text-anchor="end" class="ax">2.5</text><text x="54" y="122.0" text-anchor="end" class="ax">3.0</text><text x="54" y="45.3" text-anchor="end" class="ax">3.5</text><text x="508.0" y="392" text-anchor="middle" class="axl">三年金额复合增速 →</text><text x="16" y="18" class="axl">风险分 →</text></svg>
+<div class="legend">图1　风险—增速矩阵。横轴为三年金额复合增速，纵轴为综合风险分（越靠下越安全），圆点大小代表2025年出口额。</div>
+
+<div class="callout"><b>怎么读这张图：</b>右下角是“增长快、风险低”的理想区，目前只有<b>止回阀</b>接近；左下角是“增长慢、风险低”的稳健区，<b>自粘膜、保温杯</b>在这里；右上角是“增长快但难操作”，<b>电动工具、LED</b>属于此类。</div>
+</section>
+
+<section>
+<h3 class="sec"><span class="no">4</span>风险评级明细</h3>
+<p class="lede">颜色越深风险越高。可以清楚看到每个品类的“短板”在哪：玻璃杯短在破损，钢门窗短在运输，LED短在竞争与单一市场。</p>
+<table>
+<tr><th>品类</th><th class="num">运输</th><th class="num">认证</th><th class="num">售后</th><th class="num">资金</th><th class="num">竞争</th><th class="num">收款</th><th class="num">破损</th><th class="num">政策</th><th class="num">综合</th><th>等级</th></tr>
+<tr><td class="name">自粘膜</td><td class="num c r1">1</td><td class="num c r2">2</td><td class="num c r1">1</td><td class="num c r2">2</td><td class="num c r3">3</td><td class="num c r2">2</td><td class="num c r1">1</td><td class="num c r2">2</td><td class="num strong">1.75</td><td><span class="lvl low">低</span></td></tr><tr><td class="name">保温杯</td><td class="num c r2">2</td><td class="num c r2">2</td><td class="num c r1">1</td><td class="num c r2">2</td><td class="num c r4">4</td><td class="num c r2">2</td><td class="num c r3">3</td><td class="num c r2">2</td><td class="num strong">2.25</td><td><span class="lvl low2">较低</span></td></tr><tr><td class="name">塑料膜</td><td class="num c r3">3</td><td class="num c r2">2</td><td class="num c r1">1</td><td class="num c r3">3</td><td class="num c r3">3</td><td class="num c r2">2</td><td class="num c r2">2</td><td class="num c r2">2</td><td class="num strong">2.25</td><td><span class="lvl low2">较低</span></td></tr><tr><td class="name">接线端子</td><td class="num c r2">2</td><td class="num c r3">3</td><td class="num c r2">2</td><td class="num c r2">2</td><td class="num c r3">3</td><td class="num c r2">2</td><td class="num c r1">1</td><td class="num c r2">2</td><td class="num strong">2.12</td><td><span class="lvl low2">较低</span></td></tr><tr><td class="name">玻璃杯</td><td class="num c r4">4</td><td class="num c r2">2</td><td class="num c r1">1</td><td class="num c r2">2</td><td class="num c r2">2</td><td class="num c r2">2</td><td class="num c r5">5</td><td class="num c r2">2</td><td class="num strong">2.50</td><td><span class="lvl mid">中</span></td></tr><tr><td class="name">止回阀</td><td class="num c r3">3</td><td class="num c r3">3</td><td class="num c r3">3</td><td class="num c r3">3</td><td class="num c r3">3</td><td class="num c r2">2</td><td class="num c r1">1</td><td class="num c r2">2</td><td class="num strong">2.50</td><td><span class="lvl mid">中</span></td></tr><tr><td class="name">钢门窗</td><td class="num c r5">5</td><td class="num c r3">3</td><td class="num c r2">2</td><td class="num c r4">4</td><td class="num c r3">3</td><td class="num c r2">2</td><td class="num c r2">2</td><td class="num c r2">2</td><td class="num strong">2.88</td><td><span class="lvl mid">中</span></td></tr><tr><td class="name">电动工具</td><td class="num c r3">3</td><td class="num c r3">3</td><td class="num c r3">3</td><td class="num c r3">3</td><td class="num c r5">5</td><td class="num c r2">2</td><td class="num c r2">2</td><td class="num c r3">3</td><td class="num strong">3.00</td><td><span class="lvl high">较高</span></td></tr><tr><td class="name">LED灯具</td><td class="num c r3">3</td><td class="num c r3">3</td><td class="num c r2">2</td><td class="num c r3">3</td><td class="num c r5">5</td><td class="num c r2">2</td><td class="num c r4">4</td><td class="num c r4">4</td><td class="num strong">3.25</td><td><span class="lvl high">较高</span></td></tr>
+</table>
+<p class="small">1=风险最低，5=风险最高。评分为相对比较，依据为运输属性、认证要求、客户结构与本报告的量价数据。</p>
+
+<div class="grid2">
+<div class="card"><h5>低风险（≤1.9）</h5><div class="stat">自粘塑料制品</div><p class="small">轻货、普货、无强制注册，唯一短板是SKU较杂。</p></div>
+<div class="card"><h5>较低（≤2.4）</h5><div class="stat">保温杯、塑料膜、接线端子</div><p class="small">普货为主，风险集中在抛货/重货的运费与竞争。</p></div>
+</div>
+<div class="grid2" style="margin-top:12px">
+<div class="card"><h5>中（≤2.9）</h5><div class="stat">玻璃杯、止回阀、钢门窗</div><p class="small">分别卡在破损、选型、重量三个点上，需要对应的专业能力。</p></div>
+<div class="card"><h5>较高（&gt;2.9）</h5><div class="stat">电动工具、LED灯具</div><p class="small">增长快，但竞争或单一市场依赖明显，不建议作为第一单。</p></div>
+</div>
+</section>
+
+<section>
+<h3 class="sec"><span class="no">5</span>逐个品类：数据、门槛与坑</h3>
+<p class="lede">以下按风险从低到高排列。每一段都可以直接拿去和工厂、货代、认证机构对话。</p>
+<div class="prod">
+<div class="prod-head"><span class="hs">391990</span><h4>自粘塑料板片膜</h4>
+<span class="lvl low">风险低</span><span class="score">综合 1.75/5</span></div>
+<div class="prod-grid">
+<div><b>数据</b><br>2025年合计 175.4 百万美元；三年CAGR +23.9%；单价 +8.9% ~ +34.4%；数量 +1% ~ +100%。<br><span class="small">沙特：2025 93.4M，单价 +8.9%，数量 +48.5%<br>土耳其：2025 69.1M，单价 +34.4%，数量 +0.6%<br>卡塔尔：2025 12.9M，单价 +18.1%，数量 +100.4%</span></div>
+<div><b>市场与客户</b><br>沙特、土耳其、卡塔尔。客户：建材批发、汽修、包装厂、工业辅料商。</div>
+<div><b>门槛</b><br>认证：SABER + 常规检测（RoHS/粘性）。产业带：广东、浙江。</div>
+<div><b>投入与回报（估算）</b><br>首批资金 10—20万 元人民币；单柜毛利 15%—25%。<br><span class="small">毛利为行业常见区间，不含退税与账期成本。</span></div>
+</div>
+<div class="pit"><b>主要坑：</b>SKU多、粘性与耐温参数要匹配。</div>
+</div><div class="prod">
+<div class="prod-head"><span class="hs">961700</span><h4>保温杯及真空容器</h4>
+<span class="lvl low2">风险较低</span><span class="score">综合 2.25/5</span></div>
+<div class="prod-grid">
+<div><b>数据</b><br>2025年合计 176.1 百万美元；三年CAGR +17.6%；单价 +1.2% ~ +7.3%；数量 +32% ~ +62%。<br><span class="small">沙特：2025 152.0M，单价 +1.2%，数量 +32.2%<br>科威特：2025 24.2M，单价 +7.3%，数量 +62.0%</span></div>
+<div><b>市场与客户</b><br>沙特、科威特。客户：商超、礼品渠道、家居批发。</div>
+<div><b>门槛</b><br>认证：SABER + 食品接触测试（LFGB/FDA）。产业带：浙江永康、武义。</div>
+<div><b>投入与回报（估算）</b><br>首批资金 15—25万 元人民币；单柜毛利 12%—18%。<br><span class="small">毛利为行业常见区间，不含退税与账期成本。</span></div>
+</div>
+<div class="pit"><b>主要坑：</b>抛货、外观磕碰、交期集中。</div>
+</div><div class="prod">
+<div class="prod-head"><span class="hs">392010</span><h4>塑料膜/板（非泡沫）</h4>
+<span class="lvl low2">风险较低</span><span class="score">综合 2.25/5</span></div>
+<div class="prod-grid">
+<div><b>数据</b><br>2025年合计 68.7 百万美元；三年CAGR +15.2%；单价 +0.2% ~ +2.0%；数量 +25% ~ +46%。<br><span class="small">沙特：2025 22.4M，单价 +0.2%，数量 +45.7%<br>阿联酋：2025 46.3M，单价 +2.0%，数量 +24.7%</span></div>
+<div><b>市场与客户</b><br>沙特、阿联酋。客户：包装厂、农业、建材商。</div>
+<div><b>门槛</b><br>认证：SABER + 食品接触/环保检测。产业带：浙江、山东。</div>
+<div><b>投入与回报（估算）</b><br>首批资金 15—25万 元人民币；单柜毛利 10%—18%。<br><span class="small">毛利为行业常见区间，不含退税与账期成本。</span></div>
+</div>
+<div class="pit"><b>主要坑：</b>卷材重、海运费占比高、厚度公差。</div>
+</div><div class="prod">
+<div class="prod-head"><span class="hs">853690</span><h4>接线端子/电气连接件</h4>
+<span class="lvl low2">风险较低</span><span class="score">综合 2.12/5</span></div>
+<div class="prod-grid">
+<div><b>数据</b><br>2025年合计 74.4 百万美元；三年CAGR +19.6%；单价 +3.9% ~ +10.0%；数量 +20% ~ +42%。<br><span class="small">阿联酋：2025 56.3M，单价 +3.9%，数量 +41.5%<br>埃及：2025 18.1M，单价 +10.0%，数量 +20.0%</span></div>
+<div><b>市场与客户</b><br>阿联酋、埃及。客户：电气成套厂、工程商、维修商。</div>
+<div><b>门槛</b><br>认证：CE / ECAS / SABER。产业带：浙江乐清。</div>
+<div><b>投入与回报（估算）</b><br>首批资金 15—25万 元人民币；单柜毛利 15%—25%。<br><span class="small">毛利为行业常见区间，不含退税与账期成本。</span></div>
+</div>
+<div class="pit"><b>主要坑：</b>认证型号多、铜价波动。</div>
+</div><div class="prod">
+<div class="prod-head"><span class="hs">701337</span><h4>玻璃杯（非高脚）</h4>
+<span class="lvl mid">风险中</span><span class="score">综合 2.50/5</span></div>
+<div class="prod-grid">
+<div><b>数据</b><br>2025年合计 94.8 百万美元；三年CAGR +23.4%；单价 +1.2% ~ +32.4%；数量 +5% ~ +107%。<br><span class="small">阿联酋：2025 41.1M，单价 +1.2%，数量 +4.9%<br>埃及：2025 23.7M，单价 +32.4%，数量 +106.6%<br>伊拉克：2025 30.0M，单价 +12.4%，数量 +79.3%</span></div>
+<div><b>市场与客户</b><br>阿联酋、埃及、伊拉克。客户：家居批发、餐饮供应链、商超。</div>
+<div><b>门槛</b><br>认证：SABER + 食品接触测试。产业带：山西祁县、河北河间。</div>
+<div><b>投入与回报（估算）</b><br>首批资金 10—18万 元人民币；单柜毛利 15%—25%。<br><span class="small">毛利为行业常见区间，不含退税与账期成本。</span></div>
+</div>
+<div class="pit"><b>主要坑：</b>破损率3%—8%、保险与包装成本。</div>
+</div><div class="prod">
+<div class="prod-head"><span class="hs">848130</span><h4>止回阀</h4>
+<span class="lvl mid">风险中</span><span class="score">综合 2.50/5</span></div>
+<div class="prod-grid">
+<div><b>数据</b><br>2025年合计 83.8 百万美元；三年CAGR +33.6%；单价 +7.1% ~ +25.7%；数量 +46% ~ +88%。<br><span class="small">俄罗斯：2025 44.5M，单价 +25.7%，数量 +46.2%<br>沙特：2025 12.1M，单价 +7.1%，数量 +88.3%<br>阿联酋：2025 27.1M，单价 +10.0%，数量 +47.6%</span></div>
+<div><b>市场与客户</b><br>俄罗斯、沙特、阿联酋。客户：水务、消防、暖通工程商。</div>
+<div><b>门槛</b><br>认证：ISO9001 + SABER；油气项目另需API。产业带：浙江温州、玉环。</div>
+<div><b>投入与回报（估算）</b><br>首批资金 20—35万 元人民币；单柜毛利 18%—30%。<br><span class="small">毛利为行业常见区间，不含退税与账期成本。</span></div>
+</div>
+<div class="pit"><b>主要坑：</b>选型错误、压力测试、交期。</div>
+</div><div class="prod">
+<div class="prod-head"><span class="hs">730830</span><h4>钢制门窗框</h4>
+<span class="lvl mid">风险中</span><span class="score">综合 2.88/5</span></div>
+<div class="prod-grid">
+<div><b>数据</b><br>2025年合计 67.0 百万美元；三年CAGR +16.0%；单价 +1.8% ~ +4.0%；数量 +22% ~ +45%。<br><span class="small">俄罗斯：2025 40.0M，单价 +4.0%，数量 +22.1%<br>沙特：2025 27.0M，单价 +1.8%，数量 +45.0%</span></div>
+<div><b>市场与客户</b><br>俄罗斯、沙特。客户：建筑商、门窗批发、工程承包。</div>
+<div><b>门槛</b><br>认证：SABER + 常规检测。产业带：河北、山东。</div>
+<div><b>投入与回报（估算）</b><br>首批资金 25—40万 元人民币；单柜毛利 15%—22%。<br><span class="small">毛利为行业常见区间，不含退税与账期成本。</span></div>
+</div>
+<div class="pit"><b>主要坑：</b>重货、运费占比30%以上、尺寸定制。</div>
+</div><div class="prod">
+<div class="prod-head"><span class="hs">846729</span><h4>电动工具（插电款）</h4>
+<span class="lvl high">风险较高</span><span class="score">综合 3.00/5</span></div>
+<div class="prod-grid">
+<div><b>数据</b><br>2025年合计 110.2 百万美元；三年CAGR +37.7%；单价 +4.7% ~ +4.7%；数量 +81% ~ +81%。<br><span class="small">土耳其：2025 110.2M，单价 +4.7%，数量 +81.1%</span></div>
+<div><b>市场与客户</b><br>土耳其。客户：五金连锁、工具批发、维修市场。</div>
+<div><b>门槛</b><br>认证：CE / SABER；电池款另属危险品。产业带：江苏启东、浙江永康。</div>
+<div><b>投入与回报（估算）</b><br>首批资金 20—35万 元人民币；单柜毛利 12%—20%。<br><span class="small">毛利为行业常见区间，不含退税与账期成本。</span></div>
+</div>
+<div class="pit"><b>主要坑：</b>品牌竞争、只做插电款。</div>
+</div><div class="prod">
+<div class="prod-head"><span class="hs">940542</span><h4>LED灯具</h4>
+<span class="lvl high">风险较高</span><span class="score">综合 3.25/5</span></div>
+<div class="prod-grid">
+<div><b>数据</b><br>2025年合计 307.5 百万美元；三年CAGR +14.3%；单价 +15.7% ~ +15.7%；数量 +13% ~ +13%。<br><span class="small">俄罗斯：2025 307.5M，单价 +15.7%，数量 +12.9%</span></div>
+<div><b>市场与客户</b><br>俄罗斯。客户：工程照明商、批发商。</div>
+<div><b>门槛</b><br>认证：EAC（俄罗斯）。产业带：广东中山、浙江宁波。</div>
+<div><b>投入与回报（估算）</b><br>首批资金 20—35万 元人民币；单柜毛利 15%—25%。<br><span class="small">毛利为行业常见区间，不含退税与账期成本。</span></div>
+</div>
+<div class="pit"><b>主要坑：</b>易碎、认证、单一市场。</div>
+</div>
+</section>
+
+<section>
+<h3 class="sec"><span class="no">6</span>三档进入路径</h3>
+<p class="lede">不要一次上三个品类。用“一个柜验证一个假设”，每一步都有明确的停手条件。</p>
+
+<h4>第一档：跑通流程（自粘膜 + 保温杯）</h4>
+<ul>
+<li><b>目标：</b>验证认证、清关、海运、收款四个环节，不追求利润最大化。</li>
+<li><b>做法：</b>每个品类选2—3个型号，各拼半个柜；优先发沙特（市场大、证书通用）。</li>
+<li><b>预算：</b>10—25万元人民币，含样品、认证、一个20GP与流动资金。</li>
+<li><b>停手条件：</b>若认证无法在合理成本内拿到，或清关代理找不到，立即停止，不要加单。</li>
+</ul>
+
+<h4>第二档：做厚利润（止回阀 + 接线端子）</h4>
+<ul>
+<li><b>目标：</b>用工业客户的复购把毛利从15%拉到20%以上。</li>
+<li><b>做法：</b>先做标准压力等级（PN16、DN50—DN200）的常规型号，避开需要API的大型油气项目。</li>
+<li><b>预算：</b>20—35万元人民币；建议先收30%定金再排产。</li>
+<li><b>停手条件：</b>连续两个客户因选型错误退货，说明你还没有能力做这条线。</li>
+</ul>
+
+<h4>第三档：有条件再做（玻璃杯、钢门窗、电动工具、LED）</h4>
+<ul>
+<li>玻璃杯要有包装与保险方案，破损率控制在3%以内才划算；</li>
+<li>钢门窗必须有稳定的重货货代，运费占比超过30%就没有利润；</li>
+<li>电动工具只做插电款，带锂电池的款式涉及危险品运输与出口管制；</li>
+<li>LED只做俄罗斯，且要绑定工程客户，不要做流通货。</li>
+</ul>
+</section>
+
+<section>
+<h3 class="sec"><span class="no">7</span>首单执行清单</h3>
+<table class="phase">
+<tr><th style="width:16%">阶段</th><th>动作</th><th style="width:34%">验收标准</th></tr>
+<tr><td>选品定厂</td><td>每个品类找3家工厂，拿FOB报价、MOQ、交期、认证资料；对比产业带与工艺</td><td>能报出3个型号的完整价格表，至少1家可配合SABER</td></tr>
+<tr><td>认证打样</td><td>做产品测试与SABER注册；确认标签、说明书、包装唛头</td><td>拿到PCoC，确认到港前能出SCoC</td></tr>
+<tr><td>报价与找客</td><td>按CIF报价（含运费、保险、关税参考）；列50个目标客户发开发信</td><td>10个有效回复、3个报价请求</td></tr>
+<tr><td>试单出运</td><td>1个20GP或拼柜；走完报关、海运、清关、收款</td><td>全流程费用可复现，首单不亏钱</td></tr>
+<tr><td>复盘复制</td><td>核算真实毛利与破损率；决定是否加SKU、换市场</td><td>复购客户≥2家，单柜毛利≥15%</td></tr>
+</table>
+</section>
+
+<section>
+<h3 class="sec"><span class="no">8</span>合规、物流与收款要点</h3>
+<h4>8.1 认证</h4>
+<ul>
+<li><b>沙特：</b>2025年起所有出口货物须在到港前通过SABER取得PCoC与SCoC，承诺函和到港补证不再被接受；食品接触类（保温杯、玻璃杯、塑料膜）另需食品接触测试报告。</li>
+<li><b>阿联酋：</b>ECAS；电气类（接线端子）需低压安全与电磁兼容资料。</li>
+<li><b>俄罗斯：</b>EAC；LED需符合低压与电磁兼容技术法规。</li>
+<li><b>土耳其：</b>CE + 土耳其语标签。</li>
+</ul>
+<h4>8.2 物流</h4>
+<ul>
+<li>保温杯、玻璃杯是抛货，按体积计费，报价前先算“每立方米货值”；</li>
+<li>塑料膜、钢门窗是重货，海运费占比高，优先FOB成交；</li>
+<li>玻璃杯破损率通常3%—8%，务必买一切险并加厚包装。</li>
+</ul>
+<h4>8.3 收款</h4>
+<ul>
+<li>中东：30% T/T 定金 + 70% 见提单副本；新客户可做即期信用证；</li>
+<li>俄罗斯：人民币结算、发货前到账，不接受赊销；</li>
+<li>报价有效期30天，超过5万美元的订单考虑锁定汇率。</li>
+</ul>
+</section>
+
+<section>
+<h3 class="sec"><span class="no">9</span>风险总表与应对</h3>
+<table>
+<tr><th style="width:16%">风险</th><th>影响品类</th><th>应对</th></tr>
+<tr><td>认证不通过/延误</td><td>全部（尤其沙特SABER）</td><td>下单前先做认证预审；把认证费与周期写进报价；不接受“到港再补证”</td></tr>
+<tr><td>价格战</td><td>保温杯、玻璃杯、LED、电动工具</td><td>避开纯标品，做款式、包装、交期差异；不跟最低价</td></tr>
+<tr><td>运费与破损</td><td>玻璃杯、保温杯、塑料膜、钢门窗</td><td>按体积/重量重新核算到门价；买一切险；重货优先FOB</td></tr>
+<tr><td>汇率与收款</td><td>俄罗斯、埃及、土耳其</td><td>人民币/美元计价；缩短账期；多通道备份</td></tr>
+<tr><td>单一市场依赖</td><td>电动工具（土耳其）、LED（俄罗斯）</td><td>至少再开一个市场再放量；不做独家库存</td></tr>
+<tr><td>政策与关税</td><td>钢结构、塑料制品</td><td>关注反倾销与本地化政策；合同加关税变动条款</td></tr>
+</table>
+</section>
+
+<section>
+<h3 class="sec"><span class="no">10</span>给零基础的十条建议</h3>
+<ol>
+<li>第一单只做一个品类、两个型号、一个市场，不要“全面开花”。</li>
+<li>先解决认证，再谈客户；没有证书的报价都是无效报价。</li>
+<li>用CIF或DDP算到门价，不要只报FOB；客户比的是到门成本。</li>
+<li>把退税当现金流，不当利润；报价时就要扣掉资金占用。</li>
+<li>抛货看“每立方米货值”，重货看“每吨货值”，低于阈值就换品。</li>
+<li>首单用拼柜或小柜，验证清关与破损，再考虑整柜备货。</li>
+<li>俄罗斯业务先跑通收款通道，再发货；坚持发货前到账。</li>
+<li>不要碰带锂电池的产品，除非你能搞定UN38.3、危包证与危险品舱位。</li>
+<li>给每个客户建档案：型号、认证、报价、破损、复购，三个月复盘一次。</li>
+<li>如果一个品类连续两单不赚钱，换品类，不要用“再降一点价”去救。</li>
+</ol>
+</section>
+
+</div>
+
+<div class="footer">
+<h6>数据来源与说明</h6>
+<ol>
+<li>联合国商品贸易统计数据库（UN Comtrade），中国海关报送，HS 6位编码，2023—2025年。<a href="https://comtradeplus.un.org/">https://comtradeplus.un.org/</a></li>
+<li>海关总署：《2025年12月进出口商品主要国别（地区）总值表》《2025年全年进出口情况新闻发布会》。<a href="http://www.customs.gov.cn/">customs.gov.cn</a></li>
+<li>沙特SASO/SABER认证通知（2025年1月1日起实施）。<a href="http://commerce.shandong.gov.cn/art/2025/1/17/art_250176_10348813.html">commerce.shandong.gov.cn</a></li>
+<li>商务部、海关总署2025年第58号公告（锂电池及人造石墨负极材料出口管制），及相关暂停实施公告。</li>
+</ol>
+<p style="margin-top:14px">免责声明：首批资金、毛利区间、破损率为行业常见区间估算，会因工厂、航线、订单结构变化；认证与关税要求以出货时的官方规定为准。本报告为品类研究，不构成投资建议。</p>
+</div>
+</div></body></html>
