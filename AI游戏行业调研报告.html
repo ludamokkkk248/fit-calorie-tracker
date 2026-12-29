@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 游戏行业调研报告</title>
+<style>
+  :root{
+    --bg:#0f1115; --panel:#181b22; --panel2:#1f232c; --line:#2a2f3a;
+    --txt:#e8eaf0; --muted:#9aa3b2; --accent:#4f8cff; --accent2:#22c1a3;
+    --gold:#f5b942; --red:#ff5d5d; --purple:#9d7bff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft YaHei",Segoe UI,Roboto,sans-serif;line-height:1.7;padding:0 0 80px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  header{background:linear-gradient(135deg,#10131b 0%,#1a2030 60%,#14212e 100%);border-bottom:1px solid var(--line);padding:56px 0 40px;margin-bottom:40px}
+  .kicker{color:var(--accent);font-size:13px;letter-spacing:3px;font-weight:600;text-transform:uppercase}
+  h1{font-size:38px;font-weight:800;margin:12px 0 8px;letter-spacing:-.5px}
+  .subtitle{color:var(--muted);font-size:16px;max-width:760px}
+  .meta{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+  .chip{background:var(--panel2);border:1px solid var(--line);padding:6px 14px;border-radius:20px;font-size:13px;color:var(--muted)}
+  .chip b{color:var(--txt);font-weight:600}
+  section{margin-bottom:52px}
+  h2{font-size:26px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:12px}
+  h2 .num{background:var(--accent);color:#fff;width:32px;height:32px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;flex-shrink:0}
+  .lead{color:var(--muted);font-size:15px;margin-bottom:22px}
+  .grid{display:grid;gap:18px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:820px){.g2,.g3,.g4{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .card h3{font-size:16px;font-weight:700;margin-bottom:10px}
+  .big{font-size:34px;font-weight:800;letter-spacing:-1px}
+  .big small{font-size:14px;color:var(--muted);font-weight:500}
+  .up{color:var(--accent2)} .down{color:var(--red)} .gold{color:var(--gold)}
+  .note{font-size:12.5px;color:var(--muted);margin-top:8px}
+  .bar-row{margin-bottom:16px}
+  .bar-label{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px}
+  .bar-label .v{font-weight:700;color:var(--txt)}
+  .bar{height:22px;background:var(--panel2);border-radius:6px;overflow:hidden}
+  .bar>span{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--panel);border-radius:12px;overflow:hidden}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
+  th{background:var(--panel2);color:var(--muted);font-weight:600;font-size:12.5px;letter-spacing:.3px}
+  td{color:var(--txt)}
+  tr:last-child td{border-bottom:none}
+  .tag{display:inline-block;padding:2px 9px;border-radius:6px;font-size:12px;font-weight:600}
+  .tag.g{background:rgba(34,193,163,.15);color:var(--accent2)}
+  .tag.b{background:rgba(79,140,255,.15);color:var(--accent)}
+  .tag.p{background:rgba(157,123,255,.15);color:var(--purple)}
+  .tag.r{background:rgba(255,93,93,.15);color:var(--red)}
+  .callout{border-left:3px solid var(--gold);background:rgba(245,185,66,.07);padding:14px 18px;border-radius:8px;font-size:14px;margin:16px 0}
+  .callout.red{border-color:var(--red);background:rgba(255,93,93,.07)}
+  .callout b{color:var(--gold)}
+  .callout.red b{color:var(--red)}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:12.5px;color:var(--muted)}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+  .src{font-size:12px;color:var(--muted)}
+  .src a{color:var(--accent);text-decoration:none}
+  .src a:hover{text-decoration:underline}
+  ol.sources{font-size:12.5px;color:var(--muted);padding-left:20px;columns:2;column-gap:40px}
+  ol.sources li{margin-bottom:6px;break-inside:avoid}
+  ol.sources a{color:var(--accent);text-decoration:none}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+  .flow .step{background:var(--panel2);border:1px solid var(--line);padding:7px 13px;border-radius:8px;font-size:13px}
+  .flow .arrow{color:var(--accent);font-weight:700}
+  .pie-wrap{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+  svg text{font-family:inherit}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">Research Report · 2026-12</div>
+    <h1>AI 游戏行业调研报告</h1>
+    <p class="subtitle">覆盖 AI 原生游戏与 AI 陪伴两大方向：类型分类、代表性产品、真实用户量与市场规模、以及构建 AI 游戏所需的技术能力与工程壁垒。</p>
+    <div class="meta">
+      <span class="chip">数据截至 <b>2026 年 12 月</b></span>
+      <span class="chip">数据源 <b>公开报道 / 招股书 / 法院文件 / 第三方机构</b></span>
+      <span class="chip">口径 <b>MAU·DAU·累计·销量 已区分</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- 1. 市场规模 -->
+<section>
+  <h2><span class="num">1</span>市场规模</h2>
+  <p class="lead">"AI 游戏"存在两种含义：AI 辅助游戏生产（降本增效）与 AI 原生游戏（玩法由大模型实时驱动）。市场规模数据需区分口径。</p>
+
+  <div class="grid g3">
+    <div class="card">
+      <div class="kicker" style="font-size:11px;margin-bottom:8px">全球 AI in Games 市场</div>
+      <div class="big">$48<span>亿</span> <small>→ $226亿</small></div>
+      <div class="note">2025 → 2034，CAGR 18.8%<br><span class="src">来源：Dataintelo</span></div>
+    </div>
+    <div class="card">
+      <div class="kicker" style="font-size:11px;margin-bottom:8px">全球游戏 AI 市场（更宽口径）</div>
+      <div class="big">$32.8<span>亿</span> <small>→ $512.6亿</small></div>
+      <div class="note">2024 → 2033，CAGR 36.1%<br><span class="src">来源：Grand View Research</span></div>
+    </div>
+    <div class="card">
+      <div class="kicker" style="font-size:11px;margin-bottom:8px">AI 个性化叙事游戏细分</div>
+      <div class="big">$3.1<span>亿</span> <small>→ $17.2亿</small></div>
+      <div class="note">2025 → 2034，CAGR 21.0%<br><span class="src">来源：Dataintelo</span></div>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card">
+      <h3>中国市场（2026）</h3>
+      <div class="bar-row"><div class="bar-label"><span>国内游戏市场实际销售收入</span><span class="v">3714.19 亿元</span></div><div class="bar"><span style="width:100%"></span></div></div>
+      <div class="bar-row"><div class="bar-label"><span>国内游戏用户规模</span><span class="v">6.87 亿</span></div><div class="bar"><span style="width:92%"></span></div></div>
+      <div class="bar-row"><div class="bar-label"><span>AI 为游戏市场带来的新增空间</span><span class="v">533–846 亿元</span></div><div class="bar"><span style="width:52%"></span></div></div>
+      <div class="note">TOP50 游戏企业中 80% 已披露 AI 布局；美术/设计类 AI 工具流量占比 57.4%。<br><span class="src">来源：21财经 / 游戏工委 / 界面</span></div>
+    </div>
+    <div class="card">
+      <h3>关键增长信号</h3>
+      <div class="bar-row"><div class="bar-label"><span>2026 上半年 TapTap 新发可玩游戏</span><span class="v">5002 款</span></div><div class="bar"><span style="width:100%"></span></div></div>
+      <div class="bar-row"><div class="bar-label"><span>其中借助 AI 制作</span><span class="v">4000+ 款</span></div><div class="bar"><span style="width:82%"></span></div></div>
+      <div class="bar-row"><div class="bar-label"><span>去年同期新发游戏</span><span class="v">530 款</span></div><div class="bar"><span style="width:12%"></span></div></div>
+      <div class="note">同比增长 843.8%，AI 已成为游戏生产的默认基础设施。<br><span class="src">来源：TapTap CEO 黄一孟 / 36氪</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. 类型分类 -->
+<section>
+  <h2><span class="num">2</span>AI 游戏类型分类</h2>
+  <p class="lead">依据 2026 年学术综述《AI-Native Games: A Survey and Roadmap》（arXiv:2607.00527）与国内 ChinaJoy 调研（开源证券 70 款样本），AI 原生玩法可分为以下类别。</p>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3>类型占比（学术综述，53 款样本）</h3>
+      <div class="pie-wrap">
+        <svg width="190" height="190" viewBox="0 0 190 190">
+          <circle cx="95" cy="95" r="80" fill="none" stroke="var(--panel2)" stroke-width="34"/>
+          <circle cx="95" cy="95" r="80" fill="none" stroke="#4f8cff" stroke-width="34"
+            stroke-dasharray="227.6 502.4" stroke-dashoffset="0" transform="rotate(-90 95 95)"/>
+          <circle cx="95" cy="95" r="80" fill="none" stroke="#22c1a3" stroke-width="34"
+            stroke-dasharray="75.9 502.4" stroke-dashoffset="-227.6" transform="rotate(-90 95 95)"/>
+          <circle cx="95" cy="95" r="80" fill="none" stroke="#f5b942" stroke-width="34"
+            stroke-dasharray="66.4 502.4" stroke-dashoffset="-303.5" transform="rotate(-90 95 95)"/>
+          <circle cx="95" cy="95" r="80" fill="none" stroke="#9d7bff" stroke-width="34"
+            stroke-dasharray="132.5 502.4" stroke-dashoffset="-369.9" transform="rotate(-90 95 95)"/>
+          <text x="95" y="90" text-anchor="middle" fill="#e8eaf0" font-size="20" font-weight="800">53</text>
+          <text x="95" y="110" text-anchor="middle" fill="#9aa3b2" font-size="11">款样本</text>
+        </svg>
+        <div>
+          <div class="legend">
+            <span><span class="dot" style="background:#4f8cff"></span>互动叙事 / 文字冒险 45.3%</span>
+            <span><span class="dot" style="background:#22c1a3"></span>RPG 15.1%</span>
+            <span><span class="dot" style="background:#f5b942"></span>开放式解谜 13.2%</span>
+            <span><span class="dot" style="background:#9d7bff"></span>模拟/其他 26.4%</span>
+          </div>
+          <div class="note" style="margin-top:12px">国内券商口径：ChinaJoy 70 款作品集中在「互动叙事、模拟经营、肉鸽、陪伴」四大领域。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>六大品类速览</h3>
+      <table>
+        <tr><th>品类</th><th>核心机制</th><th>代表产品</th></tr>
+        <tr><td><span class="tag g">互动叙事</span></td><td>自由文本推进剧情，AI 实时续写</td><td>AI Dungeon、不问凡尘</td></tr>
+        <tr><td><span class="tag b">AI 陪伴</span></td><td>与角色聊天/恋爱/养成</td><td>Character.AI、星野、恋与深空</td></tr>
+        <tr><td><span class="tag p">AI 判定解谜</span></td><td>AI 判断开放式输入成败</td><td>Death by AI、Gandalf</td></tr>
+        <tr><td><span class="tag g">模拟经营</span></td><td>观察/引导自主 AI Agent 群</td><td>AI Society、AI 小镇：星原</td></tr>
+        <tr><td><span class="tag r">AI 协作恐怖</span></td><td>NPC 由大模型驱动、模仿真人</td><td>MIMESIS、超自然行动组</td></tr>
+        <tr><td><span class="tag p">肉鸽 Roguelike</span></td><td>AI 实时生成关卡/道具/事件</td><td>麦琪的花园</td></tr>
+      </table>
+      <div class="note" style="margin-top:12px">「AI 陪伴」是用户量与商业化最成熟的赛道，下文第三节单独深挖。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. 产品与用户量 -->
+<section>
+  <h2><span class="num">3</span>代表性产品与真实用户量</h2>
+  <p class="lead">⚠️ 用户量存在 MAU（月活）、DAU（日活）、累计注册、付费销量四种口径，且同一产品不同来源差异巨大，务必看口径。</p>
+
+  <div class="card" style="margin-bottom:18px">
+    <h3>用户规模对比（按产品）</h3>
+    <div class="bar-row"><div class="bar-label"><span>Snapchat My AI（累计）</span><span class="v">1.5 亿+</span></div><div class="bar"><span style="width:100%"></span></div></div>
+    <div class="bar-row"><div class="bar-label"><span>Character.AI（活跃，2025 峰值口径）</span><span class="v">4500 万</span></div><div class="bar"><span style="width:30%"></span></div></div>
+    <div class="bar-row"><div class="bar-label"><span>Replika（累计注册）</span><span class="v">4216 万</span></div><div class="bar"><span style="width:28%"></span></div></div>
+    <div class="bar-row"><div class="bar-label"><span>Talkie（月活，2026.8）</span><span class="v">3107 万</span></div><div class="bar"><span style="width:21%"></span></div></div>
+    <div class="bar-row"><div class="bar-label"><span>超自然行动组（累计注册）</span><span class="v">2 亿+</span></div><div class="bar"><span style="width:100%"></span></div></div>
+    <div class="bar-row"><div class="bar-label"><span>Death by AI（累计玩家）</span><span class="v">2000 万</span></div><div class="bar"><span style="width:14%"></span></div></div>
+    <div class="bar-row"><div class="bar-label"><span>Status（月活峰值 2025.3）</span><span class="v">270 万</span></div><div class="bar"><span style="width:2%"></span></div></div>
+    <div class="bar-row"><div class="bar-label"><span>AI Dungeon（月活，2026）</span><span class="v">200 万+</span></div><div class="bar"><span style="width:2%"></span></div></div>
+    <div class="note">注：不同口径不可直接横向比较，此处仅作规模量级展示。</div>
+  </div>
+
+  <table>
+    <tr>
+      <th>产品</th><th>用户量数据</th><th>口径</th><th>来源</th>
+    </tr>
+    <tr><td><b>Character.AI</b></td><td>4500 万活跃（2025）→ 峰值 2800 万 MAU（2024 中）→ 约 2000 万（2025）→ 约 1200 万 MAU（2026.10 法院文件）</td><td><span class="tag r">持续下滑</span></td><td class="src">Business of Apps / Wired / 法院文件</td></tr>
+    <tr><td><b>AI Dungeon</b></td><td>200 万+ MAU（2026）；2021 年曾达 150 万 MAU</td><td><span class="tag b">MAU</span></td><td class="src">findAI / 东方财富研报</td></tr>
+    <tr><td><b>Death by AI</b></td><td>2000 万玩家（3 个月）；首月 1000 万；上线 3 天 70 万 DAU</td><td><span class="tag b">累计</span></td><td class="src">Inworld 官方案例</td></tr>
+    <tr><td><b>MIMESIS</b>（Krafton）</td><td>全球累计销量 200 万套（上线 50 天即 100 万）</td><td><span class="tag g">付费销量</span></td><td class="src">IT조선 / 경향게임스</td></tr>
+    <tr><td><b>Status</b></td><td>峰值 270 万 MAU（2025.3）→ 160 万（2026.7）；DAU 超 50 万；月流水破百万美元</td><td><span class="tag b">MAU/DAU</span></td><td class="src">Sensor Tower / 澎湃</td></tr>
+    <tr><td><b>Replika</b></td><td>累计注册 4216 万；但 MAU 仅约 200 万</td><td><span class="tag p">累计 vs MAU</span></td><td class="src">TechCrunch / Business of Apps</td></tr>
+    <tr><td><b>Talkie / 星野</b>（MiniMax）</td><td>Talkie 3107 万 MAU（2026.8）；星野 338 万 MAU；2025 前三季平均 MAU 2005 万</td><td><span class="tag b">MAU</span></td><td class="src">虎嗅 / MiniMax 招股书</td></tr>
+    <tr><td><b>恋与深空</b>（叠纸）</td><td>年收入约 8.26 亿美元；月流水稳定破亿</td><td><span class="tag g">年营收</span></td><td class="src">Sensor Tower / 钛媒体</td></tr>
+    <tr><td><b>超自然行动组</b>（巨人）</td><td>累计注册 2 亿+；2026.2 DAU 破 1000 万；累计流水 50 亿</td><td><span class="tag b">注册/DAU</span></td><td class="src">运营派 / 扬帆出海</td></tr>
+    <tr><td><b>Candy.ai</b></td><td>$2500 万 ARR；约 3900 万月访问</td><td><span class="tag p">ARR</span></td><td class="src">Prinsessa 报告</td></tr>
+  </table>
+
+  <div class="callout red">
+    <b>⚠️ 数据冲突提醒（真实数据的正确读法）：</b>Character.AI 各来源数字差异大（4500 万活跃 vs 1200 万 MAU），原因是它 2024 年峰值 2800 万后持续下滑，且<b>已于 2026 年 10 月申请破产保护</b>。最硬的数字来自官方招股书（MiniMax 2005 万 MAU）和法院文件（Character.AI 1200 万 MAU），二手媒体报道需交叉核对口径。
+  </div>
+</section>
+
+<!-- 4. AI 陪伴赛道深挖 -->
+<section>
+  <h2><span class="num">4</span>深度拆解：AI 陪伴赛道</h2>
+  <p class="lead">这是 AI 游戏里用户量最大、商业化最成熟、但也最动荡的赛道。</p>
+
+  <div class="grid g3">
+    <div class="card">
+      <div class="kicker" style="font-size:11px;margin-bottom:8px">2026 年 1–11 月全球</div>
+      <div class="big">3.3<span>亿次</span></div>
+      <div class="note">AI 陪伴 + 角色聊天应用下载量，同比 +27%</div>
+    </div>
+    <div class="card">
+      <div class="kicker" style="font-size:11px;margin-bottom:8px">内购收入（角色聊天）</div>
+      <div class="big up">$7.6<span>亿</span></div>
+      <div class="note">同比 <b class="up">+194%</b></div>
+    </div>
+    <div class="card">
+      <div class="kicker" style="font-size:11px;margin-bottom:8px">内购收入（陪伴）</div>
+      <div class="big up">$1.1<span>亿</span></div>
+      <div class="note">同比 <b class="up">+157%</b></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>竞品格局（2026 最新）</h3>
+    <table>
+      <tr><th>产品 / 厂商</th><th>关键数据</th><th>状态</th></tr>
+      <tr><td><b>猫箱</b>（字节）</td><td>中国 iOS 生成式 AI 应用收入榜首，iOS 累计内购超 $2200 万</td><td><span class="tag g">上升</span></td></tr>
+      <tr><td><b>PolyBuzz</b></td><td>反超 Talkie 成"出海 AI 社交新王"</td><td><span class="tag g">上升</span></td></tr>
+      <tr><td><b>Talkie / 星野</b>（MiniMax）</td><td>Talkie 3107 万 MAU；但 2026.11 被苹果全球下架（涉性内容/未成年保护）</td><td><span class="tag r">承压</span></td></tr>
+      <tr><td><b>Character.AI</b></td><td>曾定义赛道，2026.10 申请破产保护</td><td><span class="tag r">破产保护</span></td></tr>
+      <tr><td><b>恋与深空</b>（叠纸）</td><td>2025 上半年收入占女性向游戏总盘子近一半，3D 拟真破圈</td><td><span class="tag b">龙头</span></td></tr>
+      <tr><td><b>Candy.ai</b>（EverAI）</td><td>$2500 万 ARR，约 3900 万月访问</td><td><span class="tag g">盈利</span></td></tr>
+    </table>
+    <div class="callout" style="margin-top:14px">
+      <b>赛道核心矛盾：</b>盘子涨得很快（Top100 内购收入从 Q1 的 $6422 万翻倍到 Q3 的 $1.27 亿），但头部极不稳定 —— 曾经的标杆 Character.AI 破产、Talkie 被下架。原因集中在<b>内容合规/未成年人保护</b>与<b>用户留存</b>。MiniMax 整体 AI 原生产品毛利率 2024 年为 -8.1%，2025 前三季才勉强转正至 4.7%，说明<b>"高营收 ≠ 高利润"</b>，推理成本是真实包袱。
+    </div>
+  </div>
+</section>
+
+<!-- 5. 需要什么 -->
+<section>
+  <h2><span class="num">5</span>做 AI 游戏需要什么</h2>
+  <p class="lead">基于 2026 年系统综述《LLM-based NPCs in Video Games》（arXiv:2611.05427），以下是技术组件与工程壁垒的实证数据。</p>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3>技术组件行业采用率</h3>
+      <div class="bar-row"><div class="bar-label"><span>世界状态接地（World-state grounding）</span><span class="v">69%</span></div><div class="bar"><span style="width:69%"></span></div></div>
+      <div class="bar-row"><div class="bar-label"><span>短时记忆（Short-term memory）</span><span class="v">60%</span></div><div class="bar"><span style="width:60%"></span></div></div>
+      <div class="bar-row"><div class="bar-label"><span>反思（Reflection）</span><span class="v">38%</span></div><div class="bar"><span style="width:38%"></span></div></div>
+      <div class="bar-row"><div class="bar-label"><span>长时记忆（Long-term memory）</span><span class="v">31%</span></div><div class="bar"><span style="width:31%"></span></div></div>
+      <div class="bar-row"><div class="bar-label"><span>RAG 检索增强</span><span class="v">14%</span></div><div class="bar"><span style="width:14%"></span></div></div>
+      <div class="note">"记忆 + 世界状态接地" 是刚需，长时记忆与 RAG 仍是少数派实践。</div>
+    </div>
+
+    <div class="card">
+      <h3>六大工程壁垒</h3>
+      <table>
+        <tr><th>壁垒</th><th>说明</th></tr>
+        <tr><td><span class="tag r">延迟</span></td><td>NPC 端到端响应 2.6–15 秒，对实时游戏太慢</td></tr>
+        <tr><td><span class="tag r">成本</span></td><td>玩家规模下的推理成本是最大瓶颈</td></tr>
+        <tr><td><span class="tag p">质量失控</span></td><td>模型输出不可控，无法固定测试</td></tr>
+        <tr><td><span class="tag p">多人同步</span></td><td>多 AI NPC 状态一致性问题</td></tr>
+        <tr><td><span class="tag p">内容合规</span></td><td>年龄分级、内容审核</td></tr>
+        <tr><td><span class="tag p">本地化</span></td><td>多语言实时生成</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card">
+      <h3>三种推理部署路线</h3>
+      <div class="flow">
+        <span class="step">中间件（厂商云）</span><span class="arrow">→</span>
+        <span class="step">端侧（本机）</span><span class="arrow">→</span>
+        <span class="step">混合</span>
+      </div>
+      <table style="margin-top:8px">
+        <tr><th>路线</th><th>成本</th><th>约束</th></tr>
+        <tr><td>中间件</td><td>按用量付费</td><td>依赖 SDK/定价（NVIDIA ACE、Inworld、Convai）</td></tr>
+        <tr><td>端侧</td><td>单次≈零</td><td>吃显存、与渲染抢资源（llama.cpp、Apple Foundation Models）</td></tr>
+        <tr><td>混合</td><td>两者兼顾</td><td>两套代码路径</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>成本优化实证案例</h3>
+      <div class="bar-row"><div class="bar-label"><span>AutoGame《麦琪的花园》Token 成本降幅</span><span class="v">-80%</span></div><div class="bar"><span style="width:80%"></span></div></div>
+      <div class="bar-row"><div class="bar-label"><span>道具/关卡生成成本降幅</span><span class="v">-96%</span></div><div class="bar"><span style="width:96%"></span></div></div>
+      <div class="bar-row"><div class="bar-label"><span>超自然行动组多云混合部署并发成本降幅</span><span class="v">-20%</span></div><div class="bar"><span style="width:20%"></span></div></div>
+      <div class="note">可用实时对话模型（2026.11 实测）：NVIDIA Nemotron Nano 9B V2 响应 1.23s / $0.08 每千行；DeepSeek V4.1 Flash 1.34s / $0.46。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. 结论 -->
+<section>
+  <h2><span class="num">6</span>结论</h2>
+  <div class="grid g3">
+    <div class="card"><h3>类型</h3><p style="font-size:14px;color:var(--muted)">六大类：互动叙事、AI 陪伴、AI 判定解谜、多智能体模拟、AI 协作恐怖、肉鸽。<b style="color:var(--txt)">陪伴赛道用户量与商业化最成熟。</b></p></div>
+    <div class="card"><h3>用户量</h3><p style="font-size:14px;color:var(--muted)">分层明显：陪伴类上亿级（My AI/Replika/Character.AI），AI 原生游戏爆款千万级（Death by AI 2000 万、MIMESIS 200 万销量、Status 峰值 270 万 MAU）。</p></div>
+    <div class="card"><h3>所需能力</h3><p style="font-size:14px;color:var(--muted)">大模型 + 记忆 + 语音 + 低延迟推理 + 成本控制。<b style="color:var(--txt)">最大瓶颈是推理成本与延迟，而非模型能力本身。</b></p></div>
+  </div>
+</section>
+
+<!-- 来源 -->
+<section>
+  <h2><span class="num">7</span>数据来源</h2>
+  <ol class="sources">
+    <li><a href="https://www.sohu.com/a/1082280014_100136645">搜狐：200万销量、2000万玩家之后</a></li>
+    <li><a href="http://www.gamelook.com.cn/2026/09/601538/">GameLook：3款爆卖 AI 原生游戏</a></li>
+    <li><a href="https://www.jiemian.com/article/14383680.html">界面：字节腾讯扎堆入局 AI 恋陪</a></li>
+    <li><a href="https://www.woshipm.com/ai/6473116.html">人人都是产品经理：30款出海 AI+游戏</a></li>
+    <li><a href="https://36kr.com/p/4055569453896583">36氪：AI 游戏井喷进行时</a></li>
+    <li><a href="https://theukpost.co.uk/how-many-people-use-character-ai/">The UK Post：Character AI 用户统计</a></li>
+    <li><a href="https://www.businessofapps.com/data/character-ai-statistics/">Business of Apps：Character.AI 数据</a></li>
+    <li><a href="https://www.aiwiki.ai/wiki/character_ai">AI Wiki：Character.AI</a></li>
+    <li><a href="https://arxiv.org/pdf/2607.00527v2">arXiv：AI-Native Games Survey</a></li>
+    <li><a href="https://www.inworld.ai/blog/how-inworld-helped-the-ai-game-death-by-ai-with-20-million-players-reach-profitability">Inworld：Death by AI 盈利案例</a></li>
+    <li><a href="https://arxiv.org/pdf/2611.05427">arXiv：LLM-based NPCs 系统综述</a></li>
+    <li><a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0109/11985589/sehk25122100319.pdf">MiniMax 招股书（港交所）</a></li>
+    <li><a href="https://www.huxiu.com/article/4902400.html">虎嗅：Character.AI 破产，AI 陪伴是假风口？</a></li>
+    <li><a href="https://m.sohu.com/a/1121276918_122014422/">Sensor Tower：AI 陪伴应用下载 3.3 亿次</a></li>
+    <li><a href="https://m.toutiao.com/group/7714260894900879906/">白鲸出海：AI 陪伴赛道 Q3 观察</a></li>
+    <li><a href="http://news.qq.com/rain/a/20250702A06VOX00">腾讯新闻：恋与深空吃下近半市场</a></li>
+    <li><a href="https://m.thepaper.cn/newsDetail_forward_34318410">澎湃：AI 模拟社交媒体年入千万美元</a></li>
+    <li><a href="https://www.khgames.co.kr/news/articleView.html?idxno=306297">경향게임스：MIMESIS 200 万销量</a></li>
+    <li><a href="https://36kr.com/p/3877098342739973">36氪：AI 世界成本砍下 80%</a></li>
+    <li><a href="https://dataintelo.com/report/ai-in-games-market">Dataintelo：AI in Games Market</a></li>
+    <li><a href="https://m.21jingji.com/article/20261219/herald/f98c5a82be958d56cf89e8791d94980b.html">21财经：2026 国内游戏市场 3714 亿元</a></li>
+    <li><a href="https://m.jiemian.com/article/14857199.html">界面：游戏 AI 报告</a></li>
+    <li><a href="https://gamesbeat.com/inworld-ai-raises-new-round-at-500m-valuation-for-ai-game-characters/">GamesBeat：Inworld 融资</a></li>
+    <li><a href="https://creategame.ai/blog/ai-npcs/">CreateGame.ai：实时 AI NPC 模型实测</a></li>
+  </ol>
+</section>
+
+</div>
+</body>
+</html>
